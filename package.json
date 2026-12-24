@@ -1,0 +1,30 @@
+{
+  "name": "driftboard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A multiplayer design canvas with its own CRDT and WebGPU renderer.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "build:pages": "vite build --mode pages",
+    "start": "npm run build && node server/main.ts",
+    "typecheck": "tsc",
+    "test": "node --test \"test/*.test.ts\"",
+    "e2e": "node e2e/run.ts"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/ws": "^8.18.2",
+    "playwright-core": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

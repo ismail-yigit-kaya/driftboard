@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="A multiplayer design canvas with its own CRDT and WebGPU renderer." />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='3' width='17' height='17' rx='4' fill='%23ffd166' stroke='%2322313a' stroke-width='2'/><circle cx='20' cy='20' r='9' fill='%230b7285' stroke='%2322313a' stroke-width='2'/></svg>" />
+    <title>Driftboard</title>
+    <link rel="stylesheet" href="/src/app/styles.css" />
+  </head>
+  <body>
+    <div id="app" hidden>
+      <div id="board" tabindex="0" role="application" aria-label="Drawing board"></div>
+      <textarea id="text" hidden aria-label="Text" spellcheck="false" autocomplete="off"></textarea>
+
+      <header class="bar" id="top">
+        <strong class="embed-hide">Driftboard</strong>
+        <span id="people" aria-label="People here"></span>
+        <button id="online" aria-pressed="true" title="Simulate losing the connection"></button>
+        <button id="history-open">History</button>
+        <button id="split" class="embed-hide">Split view</button>
+        <button id="share" class="embed-hide">Copy link</button>
+        <button id="export" class="embed-hide">Export SVG</button>
+      </header>
+
+      <div class="bar" id="tools" role="toolbar" aria-label="Tools" aria-orientation="vertical">
+        <button data-tool="select" title="Select (V)" aria-label="Select"><svg viewBox="0 0 20 20"><path d="M4 3l5 14 2-6 6-2z" /></svg></button>
+        <button data-tool="hand" title="Pan (H, or hold Space)" aria-label="Pan"><svg viewBox="0 0 20 20"><path d="M10 2v16M2 10h16M10 2L7.5 4.5M10 2l2.5 2.5M10 18l-2.5-2.5M10 18l2.5-2.5M2 10l2.5-2.5M2 10l2.5 2.5M18 10l-2.5-2.5M18 10l-2.5 2.5" /></svg></button>
+        <button data-tool="rect" title="Rectangle (R)" aria-label="Rectangle"><svg viewBox="0 0 20 20"><rect x="3" y="4.5" width="14" height="11" rx="1.5" /></svg></button>
+        <button data-tool="ellipse" title="Ellipse (O)" aria-label="Ellipse"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="7" /></svg></button>
+        <button data-tool="line" title="Line (L)" aria-label="Line"><svg viewBox="0 0 20 20"><path d="M4 16L16 4" /></svg></button>
+        <button data-tool="pen" title="Pen (P)" aria-label="Pen"><svg viewBox="0 0 20 20"><path d="M3 14c3-9 5-9 6-4s3 5 8-4" /></svg></button>
+        <button data-tool="text" title="Text (T)" aria-label="Text"><svg viewBox="0 0 20 20"><path d="M4 5V4h12v1M10 4v12M7.5 16h5" /></svg></button>
+      </div>
+
+      <div class="bar" id="style" role="group" aria-label="Style">
+        <div class="row" id="fill" role="group" aria-label="Fill"><span>Fill</span></div>
+        <div class="row" id="stroke" role="group" aria-label="Stroke"><span>Stroke</span></div>
+        <label class="row"><span>Width</span><input id="stroke-width" type="range" min="0" max="24" step="1" /></label>
+        <label class="row" id="radius-row"><span>Corners</span><input id="radius" type="range" min="0" max="60" step="1" /></label>
+        <label class="row" id="size-row"><span>Text size</span><input id="font-size" type="number" min="1" max="1000" /></label>
+        <div class="row" id="actions">
+          <button id="front">Front</button><button id="back">Back</button><button id="delete">Delete</button>
+        </div>
+      </div>
+
+      <div class="bar" id="view">
+        <button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo" title="Redo (Ctrl+Shift+Z)">Redo</button>
+        <button id="zoom-out" aria-label="Zoom out">−</button><button id="zoom-fit" title="Zoom to fit (Shift+1)"></button><button id="zoom-in" aria-label="Zoom in">+</button>
+      </div>
+      <output id="status" class="embed-hide"></output>
+
+      <div class="bar" id="history" hidden>
+        <button id="play">Play</button>
+        <input id="time" type="range" min="0" step="1" aria-label="Point in history" />
+        <span id="when"></span>
+        <button id="restore">Restore this version</button>
+        <button id="history-close">Back to now</button>
+      </div>
+      <p id="toast" role="status" hidden></p>
+    </div>
+    <script type="module" src="/src/app/main.ts"></script>
+  </body>
+</html>
