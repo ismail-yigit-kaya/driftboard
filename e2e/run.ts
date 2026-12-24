@@ -133,6 +133,13 @@ try {
 
   const c = await open("");
   await until(() => state(c), (s) => s.length > 10, "a new board has the welcome drawing");
+  const fresh = await (await browser.newContext()).newPage();
+  await fresh.goto(`${base}?split${gpu.replace("?", "&")}`);
+  await fresh.waitForTimeout(1500);
+  const views = await Promise.all(fresh.frames().slice(1).map((f) => state(f as unknown as Page)));
+  assert.ok(views[0]!.length > 10 && JSON.stringify(views[0]) === JSON.stringify(views[1]), "a new split view shows one welcome drawing in both halves");
+  await fresh.close();
+  console.log("ok  split view");
   if (process.env.SHOTS) {
     await c.waitForTimeout(400);
     await c.screenshot({ path: join(process.env.SHOTS, "board.png") });

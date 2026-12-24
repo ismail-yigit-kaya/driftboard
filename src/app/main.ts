@@ -31,10 +31,11 @@ else start().catch((err: Error) => {
 function showSplit(): void {
   const split = document.createElement("div");
   split.className = "split";
-  for (const name of ["Ada", "Grace"]) {
+  for (const [i, name] of ["Ada", "Grace"].entries()) {
     const frame = document.createElement("iframe");
     frame.title = `${name}'s view`;
-    frame.src = `?embed=${name}#${room}`;
+    // Exactly one of the two fills a new board; the other receives it.
+    frame.src = `?embed=${name}${!existing && i === 0 ? "&new" : ""}#${room}`;
     split.append(frame);
   }
   document.body.replaceChildren(split);
@@ -147,7 +148,7 @@ async function start(): Promise<void> {
     console.error(err);
     toast("This browser does not allow local storage, so the board is not saved here.", 6000);
   }
-  if (!existing) welcome(edit);
+  if ((!existing || query.has("new")) && !doc.log.size) welcome(edit);
   scene.sync(doc);
   editor.zoomToFit();
   // The static build has no relay: tabs of one browser still sync with each other.
@@ -158,7 +159,8 @@ async function start(): Promise<void> {
     if (fitted) return;
     fitted = true;
     // Joining a board for the first time: show it as soon as it arrives.
-    if (!local) { scene.sync(doc); editor.zoomToFit(); }
+    // The short wait lets the rest of it in.
+    if (!local) setTimeout(() => editor.zoomToFit(), 150);
   });
 
   // ---- Interface ----
